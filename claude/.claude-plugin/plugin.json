@@ -1,17 +1,20 @@
 {
   "name": "aismarty",
   "displayName": "AI Smarty",
-  "version": "0.1.0",
-  "description": "Set up and run your AI Smarty AI agent from Claude: build it from your website, test it, review activity and install the widget.",
+  "version": "0.2.0",
+  "description": "Run your AI Smarty AI agents on your website and WhatsApp from Claude: set them up, test them, see chats waiting for a reply, manage leads, bookings and knowledge, and install the widget.",
   "author": {
-    "name": "AI Smarty"
+    "name": "AI Smarty",
+    "email": "support@aismarty.com"
   },
   "homepage": "https://aismarty.com",
   "license": "MIT",
   "keywords": [
     "ai-agent",
     "customer-support",
+    "whatsapp",
     "lead-capture",
+    "bookings",
     "website-widget",
     "knowledge-base"
   ],
