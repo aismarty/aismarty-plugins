@@ -8,6 +8,7 @@
     "email": "support@aismarty.com"
   },
   "homepage": "https://aismarty.com",
+  "privacyPolicyUrl": "https://aismarty.com/privacy-policy",
   "license": "MIT",
   "keywords": [
     "ai-agent",
@@ -18,5 +19,6 @@
     "website-widget",
     "knowledge-base"
   ],
-  "repository": "https://github.com/aismarty/aismarty-plugins"
+  "repository": "https://github.com/aismarty/aismarty-plugins",
+  "icon": "./assets/icon.png"
 }
