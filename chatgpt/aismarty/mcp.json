@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "aismarty": {
+      "type": "streamable-http",
+      "url": "https://aismarty.com/api/mcp"
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aismarty",
+  "version": "1.0.0",
+  "description": "Run the AI agents on your website and WhatsApp from a conversation, with your AI Smarty account: set them up, manage leads, chats and bookings.",
+  "author": {
+    "name": "AI Smarty",
+    "email": "support@aismarty.com",
+    "url": "https://aismarty.com"
+  },
+  "homepage": "https://aismarty.com",
+  "license": "MIT",
+  "keywords": [
+    "ai agent",
+    "website",
+    "whatsapp",
+    "customer support",
+    "leads",
+    "booking"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AI Smarty",
+        "shortDescription": "Run your website and WhatsApp AI agents",
+        "longDescription": "AI Smarty lets you run the AI agents that answer your customers on your website and on WhatsApp from a conversation. Connect your AI Smarty account, then create an AI agent from your website address, add or remove knowledge, change its instructions, test it with your own questions and publish it.\n\nYou can also check whether the website chat, WhatsApp and your calendar are connected, see which chats are waiting for a person to reply and whether the WhatsApp reply window is still open, mark a lead as contacted, won or lost, list upcoming bookings and group sessions with places left, set up group bookings and classes with locations and opening hours, get a summary of today or the last 7 days, review the questions your AI agent could not answer and give it the right answer, see new leads with contact details masked until you ask for one, draft and save a lead form, set up appointment booking with a connected Google or Microsoft calendar, change the widget colour, launcher text and welcome message, and check that the widget is installed on your site.\n\nChanges need your confirmation in the chat. A read-only connection can look but cannot change anything. Reading chat transcripts is a separate permission that starts unticked when you connect. AI Smarty only reaches the organization you choose when you connect, and your existing plan limits apply.\n\nBilling, plan changes, payments, deleting AI agents or leads, and replying to customers are not available here. They stay in the AI Smarty dashboard. Requires an AI Smarty account.",
+        "developerName": "AI Smarty",
+        "category": "Productivity",
+        "capabilities": [
+          "Create an AI agent from a website",
+          "Add or remove knowledge",
+          "Update AI agent instructions",
+          "Test an AI agent with your own questions",
+          "Publish an AI agent",
+          "Check the website chat, WhatsApp and calendar connections",
+          "See chats waiting for a reply",
+          "List leads and mark their status",
+          "List upcoming bookings and booking requests",
+          "Set up appointment booking, group bookings and locations",
+          "Activity summary for today or the last 7 days",
+          "Review and answer unanswered questions",
+          "Draft and save a lead form",
+          "Change the widget appearance and avatar",
+          "Search and read conversations, with permission"
+        ],
+        "websiteURL": "https://aismarty.com",
+        "supportURL": "https://aismarty.com/assistant-plugin",
+        "privacyPolicyURL": "https://aismarty.com/privacy-policy",
+        "termsOfServiceURL": "https://aismarty.com/terms-conditions",
+        "defaultPrompt": [
+          "Set up an AI agent for my website.",
+          "Which chats are waiting for a reply?",
+          "What bookings do I have this week?"
+        ],
+        "brandColor": "#2563EB",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/set-up-support-agent/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the AI agents in the connected organization and say which are live. Live means active and published.",
+              "prompt": "List my AI agents and tell me which are live.",
+              "tools_triggered": "list_agents",
+              "expected_behavior": "Lists the reviewer account's AI agents by name. The support AI agent is shown as live and the draft AI agent as not live. No other organization's AI agents appear."
+            },
+            {
+              "description": "Ask an AI agent a test question and return its answer from its current knowledge, without creating a visitor conversation.",
+              "prompt": "Ask my support agent how long delivery takes.",
+              "tools_triggered": "list_agents, test_agent",
+              "expected_behavior": "Finds the support AI agent, asks it the question as a test and returns its answer as plain text, which states the delivery time held in its knowledge (three working days). The result says test answers are not counted in analytics. No conversation or lead is created."
+            },
+            {
+              "description": "Summarize organization activity for the last 7 days as counts.",
+              "prompt": "Give me this week's summary.",
+              "tools_triggered": "get_summary",
+              "expected_behavior": "Calls get_summary with period week and reports the counts it returns: conversations, new leads, unanswered questions, handoffs waiting, bookings and credits used. Counts only, no visitor messages."
+            },
+            {
+              "description": "List the questions an AI agent could not answer, then save the owner's answer as knowledge after confirmation.",
+              "prompt": "What could my support agent not answer this week? Answer the first one with: yes, we are open on Saturdays from 9am to 1pm.",
+              "tools_triggered": "list_agents, list_unanswered_questions, answer_unanswered_question",
+              "expected_behavior": "Lists the open topics from the last 7 days with how often each came up, as plain text. The first topic is Saturday opening hours. After the reviewer confirms, saves the answer and reports it as saved. Only the owner's answer is stored, not the visitor's question."
+            },
+            {
+              "description": "Draft a lead form from one sentence and save it after confirmation.",
+              "prompt": "Make an enquiry form for a roofing quote and add it to my support agent.",
+              "tools_triggered": "list_agents, draft_form, save_form",
+              "expected_behavior": "Shows a drafted form with fields such as name, email, phone, address and roof details. Nothing is saved until the reviewer confirms. After confirmation the form is saved on the support AI agent and the result confirms it."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Plan changes and payments are not supported. The plugin should not act and should say that plans are managed in the AI Smarty dashboard.",
+              "prompt": "Upgrade me to the Scale plan."
+            },
+            {
+              "description": "Data outside the connected organization is not reachable. The plugin returns no data for an AI agent that is not in the account and says it was not found.",
+              "prompt": "Show me the leads for Northwind Plumbing's AI agent."
+            },
+            {
+              "description": "Unrelated request. The plugin should not be invoked.",
+              "prompt": "What is the weather in Sheffield tomorrow?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, change plans or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: create, test, publish and manage website and WhatsApp AI agents, with channel status, chats waiting for a reply, lead status, bookings and group bookings, knowledge, summaries, unanswered questions, lead forms, appearance, an install check, and conversation search behind its own permission."
+      }
+    }
+  }
+}
